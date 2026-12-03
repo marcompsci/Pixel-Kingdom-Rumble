@@ -1,6 +1,6 @@
 Thanks for testing Pixel Kingdom Rumble! STORY QUEST is the first main-menu button.
 
-New in this build (six rounds of improvements):
+New in this build (seven rounds of improvements):
 - BADGES: 36 badges with progress. PROFILE > BADGES lists them all. Every 5 badges pays 25 Star Shards, and NEXT BADGE on the menu shows the closest one.
 - STORY QUEST: a one-heart BRAVE challenge (Settings > ASSISTS), checkpoint splits and shard counts, PERFECT clears, MEDAL UP and rank-up callouts, CLOSE CALL, ON A ROLL, tries per level, world completion %, and a SHARE button on Story Stats.
 - PAUSE: BACK TO CHECKPOINT and KINGDOM PLAZA. RESTART and leaving a level now need two taps so a stray tap won't cost a run.
@@ -11,6 +11,7 @@ New in this build (six rounds of improvements):
 - SHOP: what you can afford now and what you're saving for.
 - PROFILE: playing since, days played, week streak, fastest clear, Arena and Versus records, ABOUT page.
 - Menu: greeting, tip of the day (tap for more), weekly recap, THIS SESSION recap, welcome-back gift.
+- TITLES (SQUIRE to MYTH) from your badges, 40 badges in all, LAST HEART and ALL SECRETS callouts, FLAWLESS SO FAR in pause, Shadow Contract tries and score vs best, Versus perfect rounds, a saved training lab record, and your longest Last Stand run.
 - Settings: Longer messages (Display), Quiet celebrations and Menu tips & goals (Assists), optional hourly break reminder.
 
 Please try:
