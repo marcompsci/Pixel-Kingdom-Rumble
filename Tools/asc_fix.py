@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Small, explicit App Store Connect metadata fixes for Pixel Kingdom Rumble (never submits anything for review).
+Small, explicit App Store Connect fixes for Pixel Kingdom Rumble. Only the version_release and review_submit actions
+release or submit anything, and only when a request names them (run them only with the developer's go-ahead).
 The Mac watcher runs it when Logs/asc_fix_request exists; that file is JSON: a list of actions, e.g.
   [{"do": "iap_info"},
    {"do": "iap_review_screenshot", "product": "com.marcompsci.pixelkingdomrumble.shadowcontracts",
@@ -360,7 +361,79 @@ def gc_release(a):
     say("Release", a["vendor"], "added" if st < 300 else f"HTTP {st} {(r or {}).get('error', '')[:300]}")
 
 
-ACTIONS = {"gc_release_info": gc_release_info, "gc_release": gc_release, "gc_info": gc_info, "gc_leaderboard": gc_leaderboard, "gc_achievement": gc_achievement, "beta_text": beta_text, "beta_info": beta_info, "version_build": version_build, "beta_submit": beta_submit, "iap_delete": iap_delete, "iap_price": iap_price, "iap_availability": iap_availability, "iap_info": iap_info, "iap_review_screenshot": iap_review_screenshot, "whats_new": whats_new, "content_rights": content_rights}
+
+# ---- App Store versions: release, create the next one, release notes, submit for review --------------------------------
+# These change what's live or what Apple reviews: only run them when the developer has said so.
+
+def _versions():
+    return A.get(f"/apps/{A.APP_ID}/appStoreVersions?limit=20").get("data") or []
+
+
+def version_release(a):
+    """{"do":"version_release","version":"1.0"} releases a version that is PENDING_DEVELOPER_RELEASE."""
+    v = next((x for x in _versions() if x["attributes"]["versionString"] == a["version"]), None)
+    if not v:
+        say("FAIL version not found", a["version"]); return
+    state = v["attributes"]["appStoreState"]
+    if state != "PENDING_DEVELOPER_RELEASE":
+        say("Version", a["version"], "is", state, "- not releasing"); return
+    st, r = A.call("POST", "/appStoreVersionReleaseRequests",
+                   {"data": {"type": "appStoreVersionReleaseRequests",
+                             "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
+    say("Release", a["version"], "requested" if st < 300 else f"FAIL {st} {r}")
+
+
+def version_create(a):
+    """{"do":"version_create","version":"1.1","release":"MANUAL"} makes the next App Store version (copies metadata)."""
+    if any(x["attributes"]["versionString"] == a["version"] for x in _versions()):
+        say("Version", a["version"], "already exists"); return
+    attrs = {"platform": "IOS", "versionString": a["version"], "releaseType": a.get("release", "MANUAL")}
+    st, r = A.call("POST", "/appStoreVersions",
+                   {"data": {"type": "appStoreVersions", "attributes": attrs,
+                             "relationships": {"app": {"data": {"type": "apps", "id": A.APP_ID}}}}})
+    say("Create version", a["version"], "ok" if st < 300 else f"FAIL {st} {r}")
+
+
+def version_notes(a):
+    """{"do":"version_notes","version":"1.1","file":"Docs/AppStore/release-notes-1.1.txt"}: What's New in This Version (en-US)."""
+    text = open(os.path.join(A.ROOT, a["file"]), encoding="utf-8").read().strip()
+    v = next((x for x in _versions() if x["attributes"]["versionString"] == a["version"]), None)
+    if not v:
+        say("FAIL version not found", a["version"]); return
+    locs = A.get(f"/appStoreVersions/{v['id']}/appStoreVersionLocalizations").get("data") or []
+    en = next((l for l in locs if l["attributes"].get("locale") == "en-US"), None)
+    if not en:
+        say("FAIL no en-US localization on", a["version"]); return
+    st, r = A.call("PATCH", f"/appStoreVersionLocalizations/{en['id']}",
+                   {"data": {"type": "appStoreVersionLocalizations", "id": en["id"], "attributes": {"whatsNew": text}}})
+    say("Release notes for", a["version"], "saved" if st < 300 else f"FAIL {st} {r}", f"({len(text)} characters)")
+
+
+def review_submit(a):
+    """{"do":"review_submit","version":"1.1"} submits that version (with its build attached) for App Review."""
+    v = next((x for x in _versions() if x["attributes"]["versionString"] == a["version"]), None)
+    if not v:
+        say("FAIL version not found", a["version"]); return
+    b = A.get(f"/appStoreVersions/{v['id']}/build").get("data")
+    if not b:
+        say("FAIL no build attached to", a["version"]); return
+    st, r = A.call("POST", "/reviewSubmissions",
+                   {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                             "relationships": {"app": {"data": {"type": "apps", "id": A.APP_ID}}}}})
+    if st >= 300:
+        say("FAIL create review submission", st, r); return
+    sid = r["data"]["id"]
+    st, r = A.call("POST", "/reviewSubmissionItems",
+                   {"data": {"type": "reviewSubmissionItems",
+                             "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
+                                               "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
+    if st >= 300:
+        say("FAIL add version to submission", st, r); return
+    st, r = A.call("PATCH", f"/reviewSubmissions/{sid}",
+                   {"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
+    say("Submit", a["version"], "for App Review", "ok" if st < 300 else f"FAIL {st} {r}")
+
+ACTIONS = {"gc_release_info": gc_release_info, "gc_release": gc_release, "gc_info": gc_info, "gc_leaderboard": gc_leaderboard, "gc_achievement": gc_achievement, "beta_text": beta_text, "beta_info": beta_info, "version_build": version_build, "beta_submit": beta_submit, "iap_delete": iap_delete, "iap_price": iap_price, "iap_availability": iap_availability, "iap_info": iap_info, "iap_review_screenshot": iap_review_screenshot, "whats_new": whats_new, "content_rights": content_rights, "version_release": version_release, "version_create": version_create, "version_notes": version_notes, "review_submit": review_submit}
 
 
 def main():
