@@ -38,6 +38,7 @@ namespace PKR.Tests
             StringAssert.Contains("\U0001F7E5 falls", s);
             StringAssert.Contains("4-day streak · +62 pts · GOLD", s);
             StringAssert.EndsWith(ShareCard.Link, s);
+            StringAssert.Contains("apps.apple.com", ShareCard.Link);
         }
 
         [Test]

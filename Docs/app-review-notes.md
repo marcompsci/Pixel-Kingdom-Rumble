@@ -1,5 +1,12 @@
 # App Review notes (App Store and TestFlight beta review)
 
+## Update 19 Dec 2026
+
+Version 1.1 is approved (PENDING_DEVELOPER_RELEASE). For the next submission, `Docs/AppStore/REVIEW_NOTES.md` adds
+two lines: PROFILE/ALL BADGES (all local), the new Settings > ASSISTS options, and that RESTART or leaving a level takes
+two taps by design.
+
+
 The text in section 1 is what's saved in App Store Connect (App Review Information > Notes, updated 16 Oct 2026). The 12 Nov text in
 `Docs/AppStore/REVIEW_NOTES.md` and `beta-review-notes.txt` goes in with the next build. Keep them in sync.
 

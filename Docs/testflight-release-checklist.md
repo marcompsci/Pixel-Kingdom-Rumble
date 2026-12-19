@@ -1,5 +1,16 @@
 # TestFlight release checklist (run before every TestFlight build)
 
+## Added 19 Dec 2026
+
+- The gate now also checks that the version in ProjectSettings equals `ProjectConfigurator.AppVersion` (the configurator
+  rewrites it on every build), and that the share link is the App Store page.
+- After Apple approves a version, the next upload needs a **higher marketing version**: the approved train is closed.
+  Bump both files, and the gate enforces that they match.
+- Before an App Store submission: release notes in `Docs/AppStore/release-notes-<version>.txt` (specific, no
+  third-party names, no symbols such as a star, which App Store Connect rejects), then `version_create`, `version_notes`,
+  `version_build` and `review_submit` in `Tools/asc_fix.py`. Only with Omari's go-ahead.
+
+
 Each step says how it is checked. A step that wasn't run is left unticked. Never tick a step because the build compiles.
 
 ## A. Automated gates (no Apple account actions)

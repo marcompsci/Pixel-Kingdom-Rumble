@@ -1,5 +1,12 @@
 # External TestFlight guide
 
+## Status 19 Dec 2026
+
+The game is live on the App Store (1.0), and 1.1 is approved. The public TestFlight link still installs build 2040 (Nov),
+which is older than the App Store version. Either submit the newest build (1448) to the Public Testers group, or turn
+the public link off. That's Omari's call. "What to Test" for 1448 is saved.
+
+
 External TestFlight approval lets people outside the team install the beta. It is **not** App Store approval: the App
 Store submission is reviewed separately, later, against the full guidelines.
 

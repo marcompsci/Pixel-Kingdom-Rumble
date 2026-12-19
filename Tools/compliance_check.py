@@ -240,6 +240,18 @@ def check_versions():
     else:
         res("PASS", "Device family", fam)
     res("PASS" if "appleDeveloperTeamID: X6LZQ3FS36" in ps else "WARN", "Apple team set (automatic signing)")
+    # The project configurator sets PlayerSettings.bundleVersion on every build: the two must agree, or an upload goes
+    # out under an old (closed) version train, as happened on 3 Dec 2026.
+    pc = read("Assets/_Project/Scripts/Editor/ProjectConfigurator.cs") or ""
+    av = re.search(r'AppVersion = "([^"]+)"', pc)
+    same = bool(m and av and m.group(1) == av.group(1))
+    res("PASS" if same else "FAIL", "Version agrees with the project configurator",
+        f"ProjectSettings {m.group(1) if m else '?'} / ProjectConfigurator {av.group(1) if av else '?'}")
+    # The game is live on the App Store: in-game share text must point there, not at the TestFlight beta (2.3 accuracy).
+    sc = read("Assets/_Project/Scripts/Core/Share/ShareCard.cs") or ""
+    link = re.search(r'Link = "([^"]+)"', sc)
+    ok = bool(link and "apps.apple.com" in link.group(1))
+    res("PASS" if ok else "FAIL", "Share link points to the App Store, not TestFlight", link.group(1) if link else "missing")
 
 
 def check_xcode(path):

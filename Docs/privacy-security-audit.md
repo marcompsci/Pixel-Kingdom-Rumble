@@ -1,5 +1,15 @@
 # Privacy and security audit (17 Oct 2026, re-checked 12 Nov 2026)
 
+## Re-check 19 Dec 2026 (version 1.1)
+
+No new data leaves the device. Rounds 4-10 added only local save fields: badges, titles, streaks, records, today's play
+time (reset each day), the time-of-day badge flags, the training lab record and the longest Last Stand run. There are no
+new permissions, entitlements, network calls, SDKs or native code: `Native/`, `Assets/Plugins/`, `Packages/` and
+`IOSPostBuild.cs` are unchanged since 12 Nov. The in-game ABOUT page states "No ads. No tracking. No analytics", and
+that progress is saved on the device only. The data inventory below is still complete and accurate. In-game SHARE now
+links to the App Store page instead of the TestFlight beta (D1 in the compliance report).
+
+
 ## Data inventory
 
 | Data | Where it lives | Leaves the device? | Who can access it |

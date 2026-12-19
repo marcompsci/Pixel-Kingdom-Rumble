@@ -1,4 +1,4 @@
-# App Review notes (Pixel Kingdom Rumble 1.0)
+# App Review notes (Pixel Kingdom Rumble 1.1 and later)
 
 Paste into App Store Connect > App Review Information > Notes:
 
@@ -13,6 +13,9 @@ How to try each mode (all free except Shadow Contracts):
 - Arena Clash: Main Menu > ARENA CLASH. Tap START for a match vs CPU fighters. DAILY RUMBLE is on the same screen.
 - Versus: Main Menu > VERSUS · 1 ON 1, against the CPU.
 - Couch 2P: Arena Clash > PLAYERS: 2. With no controller the screen splits into two touch halves.
+
+- PROFILE (main menu): badges, titles and records for every mode. ALL BADGES lists them with progress. Everything is kept on the device; nothing is sent anywhere.
+- Settings > ASSISTS: an optional one-heart BRAVE challenge, extra hearts, slower game speed, an hourly break reminder and "Quiet celebrations". In a level, RESTART and leaving need two taps so a stray tap can't end a run.
 
 In-app purchase "Shadow Contracts" ($3.99, non-consumable): Main Menu > SHADOW CONTRACTS > UNLOCK ALL CONTRACTS. It unlocks the stealth contract board; the first contract is free to play before buying. RESTORE PURCHASE is on the same screen.
 

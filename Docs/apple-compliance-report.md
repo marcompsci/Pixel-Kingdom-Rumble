@@ -1,4 +1,47 @@
-# Apple compliance report: Pixel Kingdom Rumble 1.0
+# Apple compliance report: Pixel Kingdom Rumble 1.0 / 1.1
+
+## Re-audit 19 Dec 2026 (version 1.1, rounds 4-10)
+
+**Release-readiness result: CONDITIONAL.** All automated gates pass (see the table of checks). Apple has already
+approved 1.1, which is PENDING_DEVELOPER_RELEASE; 1.0 is READY_FOR_SALE. The open items are manual: a release decision,
+and on-device checks of the new screens. This is not a PASS, and future approvals are never guaranteed.
+
+What changed since 12 Nov (checked in the code and git history, 7083b39..HEAD): about 300 small features over seven
+rounds. They add badges and titles, records and streaks, new results and pause lines, Settings options (BRAVE, Longer
+messages, Quiet celebrations, Menu tips, break reminder), an ABOUT page and an ALL BADGES page. **No changes** to
+`Native/`, `Assets/Plugins/`, `Packages/` or the iOS post-build: there are no new SDKs, native code, network calls,
+servers, sign-in, chat, purchases or tracking. All the new records are fields in the local save.
+
+| # | Guideline / requirement | Where | Severity | Concern | Remediation | Done? | Verified by |
+|---|---|---|---|---|---|---|---|
+| D1 | 2.3 Accurate metadata (in-app share text) | `Core/Share/ShareCard.cs` | MEDIUM | Every in-game SHARE ends with a link. It still pointed at the TestFlight beta (`testflight.apple.com/join/...`) although the game is live on the App Store. That's misleading for people who receive a share, and it sends them to a beta instead of the store. | Link changed to the App Store page `https://apps.apple.com/app/id6821419588`. A new gate check FAILs if the link isn't an apps.apple.com link. The README gets the App Store link too, and the beta link stays for testers. | **Yes (repo).** The 1.1 binary Apple approved still has the TestFlight link; it ships with the next build. | Gate check PASS; mutation (TestFlight link put back) → FAIL; `ShareCardTests` asserts it |
+| D2 | 2.1 completeness / release process | `Editor/ProjectConfigurator.cs`, `ProjectSettings.asset` | MEDIUM (process) | On 3 Dec, an upload went out as 1.0 after the version was bumped to 1.1. The configurator overwrote `bundleVersion` with its own constant on every build, and Apple rejected the closed 1.0 train. | Fixed on 3 Dec. Now gate-checked: the version in ProjectSettings must equal `ProjectConfigurator.AppVersion`. | **Yes** | Gate check PASS; mutation (1.0 in configurator) → FAIL |
+| D3 | 2.3 Accurate metadata; reviewer notes | `Docs/AppStore/REVIEW_NOTES.md` | LOW | The notes didn't mention PROFILE/badges, the new ASSISTS options or the two-tap RESTART, so a reviewer could take the two-tap prompt for a bug. | Added two lines. Paste them into App Review Information with the next submission. | Yes (repo); App Store Connect copy not changed | Read-through; no third-party names (gate) |
+| D4 | 5.1.1 privacy; App Privacy label | save data, `PRIVACY.md`, privacy manifests | INFO (OK) | New records include today's play time, the time-of-day badges (which read the device clock) and week streaks. All of it stays in the on-device save. | None needed. "Data Not Collected" and `PRIVACY.md` are still accurate. The ABOUT page's "No ads. No tracking. No analytics. Saved on this device only" matches the code. | — | Grep: no `UnityWebRequest`, `HttpClient`, `NSURLSession`, analytics or ad SDKs; no change to native plugins or packages |
+| D5 | 2.5.19 bait-and-switch | seasons, time-based badges | INFO (OK) | NIGHT OWL / EARLY BIRD and the weekly recap depend on the device clock. All of this is in the binary, with no remote switches. | — | — | Code review |
+| D6 | 3.1.1 payments / loot boxes | badges, gifts, mystery box | INFO (OK) | The badge payouts (+25 Star Shards per 5 badges), the welcome-back and daily gifts, and the mystery box all use earned currency only. Nothing is sold for money except the Shadow Contracts unlock (APPROVED), which can be restored. | — | — | Gate: restore, deferred purchases, no external checkout |
+| D7 | 2.3.3 screenshots | `Docs/AppStore/screenshots` | LOW | The store screenshots are from 1.0. They're still accurate, but they don't show the new PROFILE/badges. | Optional: retake them for the next version. | No (optional) | — |
+| D8 | 2.2 beta / external TestFlight | App Store Connect | INFO | Build 2040 (Nov) was the last one submitted to Public Testers. Builds 1955, 1304 and 1448 are internal only. Testers on the public link get older builds than the App Store has. | Omari decides whether to submit 1448 to Public Testers, or retire the public beta. | No (decision) | asc_audit 19 Dec |
+
+### Checks run 19 Dec (real results)
+
+| Check | Result |
+|---|---|
+| Mac Unity check at `f35bec5` (baseline): compile, EditMode, PlayMode, gate, widget | 0 errors; EditMode 471/471; PlayMode 206 passed, 0 failed, 2 skipped (balance labs); gate PASS; widget Swift tests 60/60 |
+| Compliance gate (repo) after the fixes | PASS, 0 FAIL, 0 WARN, including the two new checks (each confirmed to FAIL when broken) |
+| Mac Unity check + release gate after the fixes | see "Re-check after fixes" below |
+| App Store Connect audit (read-only) | 0 FAIL, 1 WARN (no version in Prepare for Submission, as expected); 1.1 PENDING_DEVELOPER_RELEASE; IAP APPROVED |
+
+### Still open (manual)
+
+1. Release 1.1 (manual release is on). I didn't do this without Omari's go-ahead.
+2. Ship D1 (the App Store share link) in the next build.
+3. On a device: page through PROFILE > BADGES, the two-tap RESTART, Quiet celebrations and Longer messages.
+4. Carried over from 12 Nov: two-device co-op (F6/N1), the widget on iOS 17+, a real iPad in landscape, the "Balloon Battle" name (N6).
+5. Public beta decision (D8).
+
+---
+
 
 _Audit dates: 17 Oct 2026; re-audit 12 Nov 2026._ Repo commit: see git log. App Store Connect app 6821419588, bundle `com.marcompsci.pixelkingdomrumble`._
 

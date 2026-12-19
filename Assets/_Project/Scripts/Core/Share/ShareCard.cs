@@ -25,7 +25,8 @@ namespace PKR.Core
     /// </summary>
     public static class ShareCard
     {
-        public const string Link = "https://testflight.apple.com/join/U6MgRyyP";
+        /// <summary>The App Store page (the game is live there since 1.0); shares no longer point at the TestFlight beta.</summary>
+        public const string Link = "https://apps.apple.com/app/id6821419588";
         public const int MaxSquares = 8;
 
         /// <summary>Daily Rumble #1 was 1 October 2026; the number goes up by one each calendar day.</summary>
