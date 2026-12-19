@@ -29,7 +29,8 @@ servers, sign-in, chat, purchases or tracking. All the new records are fields in
 |---|---|
 | Mac Unity check at `f35bec5` (baseline): compile, EditMode, PlayMode, gate, widget | 0 errors; EditMode 471/471; PlayMode 206 passed, 0 failed, 2 skipped (balance labs); gate PASS; widget Swift tests 60/60 |
 | Compliance gate (repo) after the fixes | PASS, 0 FAIL, 0 WARN, including the two new checks (each confirmed to FAIL when broken) |
-| Mac Unity check + release gate after the fixes | see "Re-check after fixes" below |
+| Mac Unity check after the fixes (`c02bf09`) | 0 errors; EditMode 471/471 (incl. the share-link assertion); PlayMode 206 passed, 0 failed, 2 skipped; gate PASS; widget 60/60 |
+| Release gate after the fixes: export, `--xcode` gate, archive | `[gate]` PASS; archive of **1.1 (20261219.1008)** with 4 PrivacyInfo files (app, widget, both Unity frameworks); **nothing uploaded** |
 | App Store Connect audit (read-only) | 0 FAIL, 1 WARN (no version in Prepare for Submission, as expected); 1.1 PENDING_DEVELOPER_RELEASE; IAP APPROVED |
 
 ### Still open (manual)
