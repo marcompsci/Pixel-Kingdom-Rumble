@@ -2,8 +2,8 @@
 
 ## Status 19 Dec 2026
 
-The game is live on the App Store (1.0), and 1.1 is approved. The public TestFlight link still installs build 2040 (Nov),
-which is older than the App Store version. Either submit the newest build (1448) to the Public Testers group, or turn
+The game is live on the App Store (1.0), and 1.1 is approved. The newest build ever submitted to the Public Testers group is 2040 (Nov),
+which is older than the App Store version (whether Apple approved it isn't shown by the audit). Either submit the newest build (1448) to the Public Testers group, or turn
 the public link off. That's Omari's call. "What to Test" for 1448 is saved.
 
 
